@@ -1,31 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset 
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://utkarshpandey.com/</loc>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://utkarshpandey.com/about.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://utkarshpandey.com/projects.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://utkarshpandey.com/terminal-folio.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://utkarshpandey.com/contact-me.html</loc>
-  </url>
-  <url>
-    <loc>https://cyber.utkarshpandey.com/</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://utkarshpandey.com/blogs/power-grid-industrial-visit.html</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://utkarshpandey.com/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/blog/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/cybersecurity/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/evp2p/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/tasks/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/terminal-folio.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://utkarshpandey.com/blog/dream-world-resort/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
 </urlset>
