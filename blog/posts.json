@@ -1,5 +1,21 @@
 [
   {
+    "slug": "sample1",
+    "title": "sample1",
+    "description": "",
+    "category": "Lifestyle",
+    "labels": [],
+    "author": "Utkarsh Pandey",
+    "coverImage": "",
+    "date": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "readTime": "5 min read",
+    "order": 2,
+    "published": true,
+    "type": "gdoc",
+    "source": "https://docs.google.com/document/d/e/2PACX-1vQWG3KJPUSWGRAqjxdqMEYSvoVzDLyUEV1l_kzgD5UKw0Uw9RlPNFKZg9C-ZlB5HKXRmW-jC1daE3hy/pub"
+  },
+  {
     "slug": "dream-world-resort",
     "title": "dream-world-resort",
     "description": "My first blog on the experience of visiting Dream World Resort water park from SAJS Lucknow.",
