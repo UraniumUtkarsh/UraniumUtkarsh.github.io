@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Utkarsh Blogs CRM — utkarshpandey.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f5f6f8; --surface: #ffffff; --border: #dce0e5;
+      --text: #212121; --muted: #616161; --accent: #ff5722; --danger: #dc2626; --ok: #16a34a;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115; --surface: #161920; --border: #2a2f3a;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #ff7043; --danger: #ef4444; --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; height: 62px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+    .brand span { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+    .btn {
+      padding: 0.48rem 0.9rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem; font-weight: 500;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger { color: var(--danger); border-color: var(--danger); }
+    .auth-box { max-width: 450px; margin: 4rem auto; padding: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .auth-box h1 { font-family: 'Lora', serif; font-size: 1.5rem; margin-bottom: 0.4rem; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; margin: 0.85rem 0 0.3rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.62rem 0.8rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.92rem;
+    }
+    textarea { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; }
+    .hidden { display: none !important; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin: 2rem 0 1.25rem; }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.8rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    th { background: var(--bg); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .pill {
+      display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; border: 1px solid var(--border);
+    }
+    .editor-panel { margin: 2rem 0; padding: 1.75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    #qrContainer { margin: 1rem 0; padding: 1rem; background: #fff; display: inline-block; border-radius: 8px; }
+    .msg { margin-top: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 0.83rem; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('theme_blog') || 'light');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/blog/" class="brand">Utkarsh Blogs <span>/utkarshpandey.com/blog/admin</span></a>
+      <div style="display:flex;gap:0.6rem;">
+        <button id="configEndpointBtn" class="btn hidden" title="Override Apps Script Endpoint">⚙ API URL</button>
+        <button id="themeToggle" class="btn">☾ Dark</button>
+        <button id="logoutBtn" class="btn hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- APPS SCRIPT ENDPOINT OVERRIDE (Only shown if DEFAULT_GAS_URL is blank or clicked post-login) -->
+    <section id="endpointBox" class="auth-box hidden">
+      <h1>Connect Apps Script Backend</h1>
+      <p style="color:var(--muted);font-size:0.88rem;">Paste your deployed Google Apps Script Web App URL (<code>https://script.google.com/macros/s/.../exec</code>).</p>
+      <label for="gasUrlInput">Apps Script Web App URL</label>
+      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div style="display:flex;gap:0.6rem;margin-top:1rem;">
+        <button id="saveGasUrlBtn" class="btn btn-primary" style="flex:1;">Save Endpoint</button>
+        <button id="resetGasUrlBtn" class="btn hidden" title="Revert to hardcoded DEFAULT_GAS_URL">Reset Default</button>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATOR LOGIN & PASSPHRASE RESET -->
+    <section id="authSection" class="auth-box">
+      <div id="loginView">
+        <h1>Blog CRM Login</h1>
+        <p style="color:var(--muted);font-size:0.9rem;">Enter the 6-digit code from your Authenticator app.</p>
+        <form id="loginForm">
+          <label for="totpCode">Authenticator Code (TOTP)</label>
+          <input id="totpCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required autocomplete="one-time-code" />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Verify &amp; Unlock CRM</button>
+        </form>
+        <div style="margin-top:1.25rem;text-align:center;">
+          <button id="showResetBtn" type="button" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.85rem;">
+            Lost authenticator? Reset via Recovery Passphrase
+          </button>
+        </div>
+      </div>
+
+      <div id="resetView" class="hidden">
+        <h1>Reset Authenticator</h1>
+        <p style="color:var(--muted);font-size:0.88rem;">Enter your master recovery passphrase to rotate the TOTP secret and generate a new QR code.</p>
+        <form id="resetForm">
+          <label for="recoveryPassphrase">Master Recovery Passphrase</label>
+          <input id="recoveryPassphrase" type="password" required placeholder="Enter passphrase..." />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Rotate TOTP Secret</button>
+        </form>
+        <div id="qrResult" class="hidden" style="margin-top:1.25rem;">
+          <div id="qrContainer"></div>
+          <p id="secretText" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;word-break:break-all;"></p>
+          <p id="resetNote" style="font-size:0.84rem;color:var(--muted);margin-top:0.5rem;"></p>
+        </div>
+        <div style="margin-top:1rem;text-align:center;">
+          <button id="backLoginBtn" type="button" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.85rem;">
+            ← Back to Authenticator Login
+          </button>
+        </div>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </section>
+
+    <!-- CRM DASHBOARD -->
+    <section id="crmSection" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h1 style="font-family:'Lora',serif;font-size:1.65rem;">Manage Blog Posts</h1>
+          <p style="color:var(--muted);font-size:0.88rem;">Cyber Security | Computer Science | Lifestyle | Automobile Blogs</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <button id="saveOrderBtn" class="btn hidden">Save Custom Order</button>
+          <button id="newPostBtn" class="btn btn-primary">+ New Post</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+        <input id="crmSearch" type="search" placeholder="Filter by title, label, or slug..." style="max-width:290px;" />
+        <select id="crmSort" style="max-width:220px;">
+          <option value="order">Sort: Custom Priority Order</option>
+          <option value="date_desc">Sort: Newest Date First</option>
+          <option value="date_asc">Sort: Oldest Date First</option>
+          <option value="title_asc">Sort: Title (A → Z)</option>
+        </select>
+        <select id="crmCategoryFilter" style="max-width:200px;">
+          <option value="all">All Categories</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Lifestyle">Lifestyle</option>
+          <option value="Automobile">Automobile</option>
+        </select>
+      </div>
+
+      <!-- ADD / EDIT FORM -->
+      <div id="editorPanel" class="editor-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h2 id="editorTitle" style="font-family:'Lora',serif;font-size:1.3rem;">Create Post</h2>
+          <button id="closeEditorBtn" class="btn">✕ Close</button>
+        </div>
+        <form id="postForm">
+          <input type="hidden" id="originalSlug" />
+          <div class="grid-2">
+            <div>
+              <label for="postTitle">Post Title *</label>
+              <input id="postTitle" type="text" required />
+            </div>
+            <div>
+              <label for="postSlug">URL Slug (/blog/slug/) *</label>
+              <input id="postSlug" type="text" required placeholder="blog-title1" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="postCategory">Primary Niche Category</label>
+              <select id="postCategory">
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Automobile">Automobile</option>
+              </select>
+            </div>
+            <div>
+              <label for="postLabels">Labels (comma-separated, Blogger style)</label>
+              <input id="postLabels" type="text" placeholder="MG Windsor EV, EV Review, Highway, Lucknow" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="postAuthor">Author / Contributor</label>
+              <input id="postAuthor" type="text" value="Utkarsh Pandey" />
+            </div>
+            <div>
+              <label for="postDate">Publish Date</label>
+              <input id="postDate" type="date" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="postReadTime">Estimated Read Time</label>
+              <input id="postReadTime" type="text" placeholder="5 min read" />
+            </div>
+            <div>
+              <label for="postStatus">Visibility</label>
+              <select id="postStatus">
+                <option value="true">Published (Generates /blog/slug/index.html)</option>
+                <option value="false">Draft (Hidden)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="postDesc">Excerpt / SEO Meta Description</label>
+          <input id="postDesc" type="text" maxlength="220" placeholder="Summary shown on the blog feed card and Google search results..." />
+
+          <label for="postType">Content Source Type</label>
+          <select id="postType">
+            <option value="gdoc">Google Doc (File → Share → Publish to web URL)</option>
+            <option value="markdown">Markdown (.md stored in GitHub repo)</option>
+          </select>
+
+          <div id="gdocField">
+            <label for="postGdocUrl">Published Google Doc URL *</label>
+            <input id="postGdocUrl" type="url" placeholder="https://docs.google.com/document/d/e/.../pub" />
+          </div>
+
+          <div id="mdField" class="hidden">
+            <label for="postMarkdown">Markdown Content</label>
+            <textarea id="postMarkdown" rows="14" placeholder="## Heading&#10;&#10;Write your Markdown content here..."></textarea>
+          </div>
+
+          <div style="margin-top:1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <button type="submit" id="savePostBtn" class="btn btn-primary">Publish Static Page to utkarshpandey.com/blog</button>
+            <span id="editorMsg" class="msg"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- POSTS TABLE -->
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Title &amp; URL</th>
+              <th>Category</th>
+              <th>Source</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="postsTbody"></tbody>
+        </table>
+      </div>
+      <div id="crmMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <script>
+    // PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW:
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyBzMNBMLwr7xCkvfugwrKNl9Uq9u0T5Vk0IGoCW4ubrjus0vQdckT4pBVouiR4J8eYBQ/exec';
+
+    function isPlaceholderUrl(url) {
+      return !url || url.includes('PASTE_YOUR_DEPLOYMENT_ID_HERE');
+    }
+
+    function getGasUrl() {
+      const override = localStorage.getItem('up_gas_url');
+      if (override && !isPlaceholderUrl(override)) return override;
+      return isPlaceholderUrl(DEFAULT_GAS_URL) ? '' : DEFAULT_GAS_URL;
+    }
+
+    function getSessionToken() {
+      return sessionStorage.getItem('up_crm_token') || '';
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    const syncTheme = () => themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☾ Dark' : '☀ Light';
+    syncTheme();
+    themeBtn.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme_blog', next);
+      syncTheme();
+    };
+
+    const configEndpointBtn = document.getElementById('configEndpointBtn');
+    const endpointBox = document.getElementById('endpointBox');
+    const authSection = document.getElementById('authSection');
+    const crmSection = document.getElementById('crmSection');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authMsg = document.getElementById('authMsg');
+    let posts = [];
+
+    configEndpointBtn.onclick = () => {
+      document.getElementById('gasUrlInput').value = getGasUrl();
+      document.getElementById('resetGasUrlBtn').classList.toggle('hidden', !localStorage.getItem('up_gas_url'));
+      endpointBox.classList.toggle('hidden');
+    };
+
+    document.getElementById('saveGasUrlBtn').onclick = () => {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      if (val) {
+        localStorage.setItem('up_gas_url', val);
+        endpointBox.classList.add('hidden');
+        initView();
+      }
+    };
+
+    document.getElementById('resetGasUrlBtn').onclick = () => {
+      localStorage.removeItem('up_gas_url');
+      endpointBox.classList.add('hidden');
+      initView();
+    };
+
+    async function callGas(payload) {
+      const url = getGasUrl();
+      if (!url) throw new Error('Apps Script Web App URL not configured.');
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ token: getSessionToken() }, payload))
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function initView() {
+      const activeUrl = getGasUrl();
+      if (!activeUrl) {
+        // Only show endpoint setup if DEFAULT_GAS_URL wasn't hardcoded yet
+        endpointBox.classList.remove('hidden');
+        authSection.classList.add('hidden');
+        crmSection.classList.add('hidden');
+        configEndpointBtn.classList.add('hidden');
+        return;
+      }
+
+      endpointBox.classList.add('hidden');
+
+      if (getSessionToken()) {
+        // Authenticated: reveal CRM and optional API URL override button
+        authSection.classList.add('hidden');
+        crmSection.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        configEndpointBtn.classList.remove('hidden');
+        loadPosts();
+      } else {
+        // Unauthenticated: keep API URL button hidden
+        authSection.classList.remove('hidden');
+        crmSection.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        configEndpointBtn.classList.add('hidden');
+      }
+    }
+    initView();
+
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      authMsg.style.color = 'var(--muted)';
+      authMsg.textContent = 'Verifying TOTP code...';
+      try {
+        const data = await callGas({ action: 'login', code: document.getElementById('totpCode').value });
+        sessionStorage.setItem('up_crm_token', data.token);
+        authMsg.textContent = '';
+        initView();
+      } catch (err) {
+        authMsg.style.color = 'var(--danger)';
+        authMsg.textContent = err.message;
+      }
+    };
+
+    logoutBtn.onclick = () => {
+      sessionStorage.removeItem('up_crm_token');
+      location.reload();
+    };
+
+    document.getElementById('showResetBtn').onclick = () => {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('resetView').classList.remove('hidden');
+      authMsg.textContent = '';
+    };
+    document.getElementById('backLoginBtn').onclick = () => {
+      document.getElementById('resetView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      authMsg.textContent = '';
+    };
+
+    document.getElementById('resetForm').onsubmit = async (e) => {
+      e.preventDefault();
+      authMsg.style.color = 'var(--muted)';
+      authMsg.textContent = 'Verifying master passphrase...';
+      try {
+        const data = await callGas({
+          action: 'reset_totp',
+          passphrase: document.getElementById('recoveryPassphrase').value
+        });
+        authMsg.textContent = '';
+        const qrBox = document.getElementById('qrContainer');
+        qrBox.innerHTML = '';
+        new QRCode(qrBox, { text: data.otpauthUrl, width: 180, height: 180 });
+        document.getElementById('secretText').textContent = 'Secret: ' + data.secret;
+        document.getElementById('resetNote').textContent = data.note;
+        document.getElementById('qrResult').classList.remove('hidden');
+      } catch (err) {
+        authMsg.style.color = 'var(--danger)';
+        authMsg.textContent = err.message;
+      }
+    };
+
+    async function loadPosts() {
+      const crmMsg = document.getElementById('crmMsg');
+      crmMsg.textContent = 'Loading posts from GitHub...';
+      try {
+        const data = await callGas({ action: 'list_posts' });
+        posts = data.posts || [];
+        crmMsg.textContent = '';
+        renderTable();
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('crmSearch').value.toLowerCase().trim();
+      const sortMode = document.getElementById('crmSort').value;
+      const catFilter = document.getElementById('crmCategoryFilter').value;
+
+      let list = [...posts].filter(p => {
+        const matchCat = catFilter === 'all' || (p.category || '').toLowerCase() === catFilter.toLowerCase();
+        const hay = [p.title, p.slug, (p.labels || []).join(' ')].join(' ').toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sortMode === 'date_desc') list.sort((a, b) => new Date(b.date) - new Date(a.date));
+      else if (sortMode === 'date_asc') list.sort((a, b) => new Date(a.date) - new Date(b.date));
+      else if (sortMode === 'title_asc') list.sort((a, b) => a.title.localeCompare(b.title));
+      else list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
+      const tbody = document.getElementById('postsTbody');
+      tbody.innerHTML = list.map((p, idx) => `
+        <tr>
+          <td>
+            <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', 1)" ${idx === list.length - 1 ? 'disabled' : ''}>↓</button>
+          </td>
+          <td>
+            <strong>${p.title}</strong><br/>
+            <a href="/blog/${p.slug}/" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);">utkarshpandey.com/blog/${p.slug}/ ↗</a>
+          </td>
+          <td><span class="pill">${p.category || 'General'}</span></td>
+          <td><span class="pill">${p.type === 'gdoc' ? 'Google Doc' : 'Markdown'}</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${p.date}</td>
+          <td><span class="pill" style="color:${p.published !== false ? 'var(--ok)' : 'var(--muted)'}">${p.published !== false ? 'Live' : 'Draft'}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn" onclick="syncPost('${p.slug}')" title="Re-fetch Google Doc / Markdown">Re-sync</button>
+            <button class="btn" onclick="editPost('${p.slug}')">Edit</button>
+            <button class="btn btn-danger" onclick="deletePost('${p.slug}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.movePost = (slug, dir) => {
+      const idx = posts.findIndex(p => p.slug === slug);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= posts.length) return;
+      [posts[idx], posts[target]] = [posts[target], posts[idx]];
+      posts.forEach((p, i) => p.order = i + 1);
+      document.getElementById('saveOrderBtn').classList.remove('hidden');
+      renderTable();
+    };
+
+    document.getElementById('saveOrderBtn').onclick = async () => {
+      const crmMsg = document.getElementById('crmMsg');
+      crmMsg.textContent = 'Saving sort order...';
+      try {
+        await callGas({ action: 'reorder_posts', orderedSlugs: posts.map(p => p.slug) });
+        document.getElementById('saveOrderBtn').classList.add('hidden');
+        crmMsg.style.color = 'var(--ok)';
+        crmMsg.textContent = '✓ Sort order saved to GitHub.';
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      }
+    };
+
+    window.syncPost = async (slug) => {
+      const crmMsg = document.getElementById('crmMsg');
+      crmMsg.style.color = 'var(--muted)';
+      crmMsg.textContent = `Re-syncing "/blog/${slug}/" from source...`;
+      try {
+        await callGas({ action: 'sync_post', slug });
+        crmMsg.style.color = 'var(--ok)';
+        crmMsg.textContent = `✓ Rebuilt static HTML for "/blog/${slug}/". Live on GitHub Pages in ~30–60s.`;
+        loadPosts();
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      }
+    };
+
+    const editorPanel = document.getElementById('editorPanel');
+    const postTypeEl = document.getElementById('postType');
+    postTypeEl.onchange = () => {
+      const isGdoc = postTypeEl.value === 'gdoc';
+      document.getElementById('gdocField').classList.toggle('hidden', !isGdoc);
+      document.getElementById('mdField').classList.toggle('hidden', isGdoc);
+    };
+
+    document.getElementById('postTitle').oninput = (e) => {
+      if (!document.getElementById('originalSlug').value) {
+        document.getElementById('postSlug').value = e.target.value
+          .toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+    };
+
+    document.getElementById('newPostBtn').onclick = () => {
+      document.getElementById('postForm').reset();
+      document.getElementById('originalSlug').value = '';
+      document.getElementById('postAuthor').value = 'Utkarsh Pandey';
+      document.getElementById('postDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('editorTitle').textContent = 'Create New Post';
+      postTypeEl.dispatchEvent(new Event('change'));
+      editorPanel.classList.remove('hidden');
+    };
+
+    document.getElementById('closeEditorBtn').onclick = () => editorPanel.classList.add('hidden');
+
+    window.editPost = async (slug) => {
+      const crmMsg = document.getElementById('crmMsg');
+      crmMsg.textContent = 'Loading post details...';
+      try {
+        const data = await callGas({ action: 'get_post', slug });
+        crmMsg.textContent = '';
+        const p = data.post;
+        document.getElementById('originalSlug').value = p.slug;
+        document.getElementById('postTitle').value = p.title;
+        document.getElementById('postSlug').value = p.slug;
+        document.getElementById('postCategory').value = p.category || 'Cyber Security';
+        document.getElementById('postLabels').value = (p.labels || []).join(', ');
+        document.getElementById('postAuthor').value = p.author || 'Utkarsh Pandey';
+        document.getElementById('postDate').value = p.date || '';
+        document.getElementById('postReadTime').value = p.readTime || '';
+        document.getElementById('postStatus').value = String(p.published !== false);
+        document.getElementById('postDesc').value = p.description || '';
+        document.getElementById('postType').value = p.type || 'gdoc';
+        document.getElementById('postGdocUrl').value = p.type === 'gdoc' ? p.source : '';
+        document.getElementById('postMarkdown').value = data.markdownContent || '';
+        document.getElementById('editorTitle').textContent = 'Edit: ' + p.title;
+        postTypeEl.dispatchEvent(new Event('change'));
+        editorPanel.classList.remove('hidden');
+        editorPanel.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      }
+    };
+
+    window.deletePost = async (slug) => {
+      if (!confirm(`Delete "/blog/${slug}/" static page and remove from GitHub?`)) return;
+      const crmMsg = document.getElementById('crmMsg');
+      crmMsg.textContent = 'Deleting from GitHub...';
+      try {
+        await callGas({ action: 'delete_post', slug });
+        crmMsg.style.color = 'var(--ok)';
+        crmMsg.textContent = `✓ Deleted "/blog/${slug}/".`;
+        loadPosts();
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      }
+    };
+
+    document.getElementById('postForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('savePostBtn');
+      const editorMsg = document.getElementById('editorMsg');
+      saveBtn.disabled = true;
+      editorMsg.style.color = 'var(--muted)';
+      editorMsg.textContent = 'Generating static HTML & committing to GitHub...';
+
+      const payload = {
+        action: 'upsert_post',
+        originalSlug: document.getElementById('originalSlug').value,
+        title: document.getElementById('postTitle').value,
+        slug: document.getElementById('postSlug').value,
+        category: document.getElementById('postCategory').value,
+        labels: document.getElementById('postLabels').value,
+        author: document.getElementById('postAuthor').value,
+        date: document.getElementById('postDate').value,
+        readTime: document.getElementById('postReadTime').value,
+        published: document.getElementById('postStatus').value === 'true',
+        description: document.getElementById('postDesc').value,
+        type: document.getElementById('postType').value,
+        gdocUrl: document.getElementById('postGdocUrl').value,
+        markdownContent: document.getElementById('postMarkdown').value
+      };
+
+      try {
+        await callGas(payload);
+        editorMsg.style.color = 'var(--ok)';
+        editorMsg.textContent = '✓ Static page committed! Live at utkarshpandey.com/blog/' + payload.slug + '/ in ~30–60s.';
+        setTimeout(() => {
+          editorPanel.classList.add('hidden');
+          editorMsg.textContent = '';
+          loadPosts();
+        }, 1200);
+      } catch (err) {
+        editorMsg.style.color = 'var(--danger)';
+        editorMsg.textContent = err.message;
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    document.getElementById('crmSearch').oninput = renderTable;
+    document.getElementById('crmSort').onchange = renderTable;
+    document.getElementById('crmCategoryFilter').onchange = renderTable;
+  </script>
+</body>
+</html>
