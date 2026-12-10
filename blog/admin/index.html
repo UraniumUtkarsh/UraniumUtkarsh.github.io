@@ -470,6 +470,25 @@
       }).join('');
     }
 
+    document.getElementById('rebuildTemplatesBtn').onclick = async () => {
+      if (!confirm('Re-wrap all existing blog posts with the latest HTML template (AdSense/styles) without re-fetching Blogger or Drive?')) return;
+      const btn = document.getElementById('rebuildTemplatesBtn');
+      const crmMsg = document.getElementById('crmMsg');
+      btn.disabled = true;
+      crmMsg.style.color = 'var(--muted)';
+      crmMsg.textContent = 'Rebuilding static HTML wrappers across all posts...';
+      try {
+        const res = await callGas({ action: 'rebuild_all_html' });
+        crmMsg.style.color = 'var(--ok)';
+        crmMsg.textContent = `✓ Updated ${res.updated} static article pages on GitHub.`;
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
     document.getElementById('bulkImportBloggerBtn').onclick = async () => {
       const blogOrigin = prompt('Enter your Blogger domain URL:', 'https://www.utkarshblogs.in');
       if (!blogOrigin) return;
