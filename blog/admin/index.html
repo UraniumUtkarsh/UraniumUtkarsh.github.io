@@ -27,6 +27,7 @@
       padding: 0.48rem 0.9rem; border-radius: 6px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem; font-weight: 500;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-danger { color: var(--danger); border-color: var(--danger); }
     .auth-box { max-width: 450px; margin: 4rem auto; padding: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
@@ -69,7 +70,7 @@
   </header>
 
   <main class="container">
-    <!-- APPS SCRIPT ENDPOINT OVERRIDE (Only shown if DEFAULT_GAS_URL is blank or clicked post-login) -->
+    <!-- APPS SCRIPT ENDPOINT OVERRIDE -->
     <section id="endpointBox" class="auth-box hidden">
       <h1>Connect Apps Script Backend</h1>
       <p style="color:var(--muted);font-size:0.88rem;">Paste your deployed Google Apps Script Web App URL (<code>https://script.google.com/macros/s/.../exec</code>).</p>
@@ -129,9 +130,12 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
           <button id="saveOrderBtn" class="btn hidden">Save Custom Order</button>
+          <button id="bulkImportBloggerBtn" class="btn">⇄ Bulk Import Blogger</button>
           <button id="newPostBtn" class="btn btn-primary">+ New Post</button>
         </div>
       </div>
+
+      <div id="crmMsg" class="msg" style="margin-bottom:1rem;"></div>
 
       <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
         <input id="crmSearch" type="search" placeholder="Filter by title, label, or slug..." style="max-width:290px;" />
@@ -215,13 +219,13 @@
 
           <label for="postType">Content Source Type</label>
           <select id="postType">
-            <option value="gdoc">Google Doc (File → Share → Publish to web URL)</option>
+            <option value="gdoc">Google Doc (Standard /edit URL or /pub URL)</option>
             <option value="markdown">Markdown (.md stored in GitHub repo)</option>
           </select>
 
           <div id="gdocField">
-            <label for="postGdocUrl">Published Google Doc URL *</label>
-            <input id="postGdocUrl" type="url" placeholder="https://docs.google.com/document/d/e/.../pub" />
+            <label for="postGdocUrl">Google Doc URL *</label>
+            <input id="postGdocUrl" type="url" placeholder="https://docs.google.com/document/d/..." />
           </div>
 
           <div id="mdField" class="hidden">
@@ -253,7 +257,6 @@
           <tbody id="postsTbody"></tbody>
         </table>
       </div>
-      <div id="crmMsg" class="msg"></div>
     </section>
   </main>
 
@@ -330,7 +333,6 @@
     function initView() {
       const activeUrl = getGasUrl();
       if (!activeUrl) {
-        // Only show endpoint setup if DEFAULT_GAS_URL wasn't hardcoded yet
         endpointBox.classList.remove('hidden');
         authSection.classList.add('hidden');
         crmSection.classList.add('hidden');
@@ -341,14 +343,12 @@
       endpointBox.classList.add('hidden');
 
       if (getSessionToken()) {
-        // Authenticated: reveal CRM and optional API URL override button
         authSection.classList.add('hidden');
         crmSection.classList.remove('hidden');
         logoutBtn.classList.remove('hidden');
         configEndpointBtn.classList.remove('hidden');
         loadPosts();
       } else {
-        // Unauthenticated: keep API URL button hidden
         authSection.classList.remove('hidden');
         crmSection.classList.add('hidden');
         logoutBtn.classList.add('hidden');
@@ -412,6 +412,7 @@
 
     async function loadPosts() {
       const crmMsg = document.getElementById('crmMsg');
+      crmMsg.style.color = 'var(--muted)';
       crmMsg.textContent = 'Loading posts from GitHub...';
       try {
         const data = await callGas({ action: 'list_posts' });
@@ -442,28 +443,86 @@
       else list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
       const tbody = document.getElementById('postsTbody');
-      tbody.innerHTML = list.map((p, idx) => `
-        <tr>
-          <td>
-            <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-            <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', 1)" ${idx === list.length - 1 ? 'disabled' : ''}>↓</button>
-          </td>
-          <td>
-            <strong>${p.title}</strong><br/>
-            <a href="/blog/${p.slug}/" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);">utkarshpandey.com/blog/${p.slug}/ ↗</a>
-          </td>
-          <td><span class="pill">${p.category || 'General'}</span></td>
-          <td><span class="pill">${p.type === 'gdoc' ? 'Google Doc' : 'Markdown'}</span></td>
-          <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${p.date}</td>
-          <td><span class="pill" style="color:${p.published !== false ? 'var(--ok)' : 'var(--muted)'}">${p.published !== false ? 'Live' : 'Draft'}</span></td>
-          <td style="white-space:nowrap;">
-            <button class="btn" onclick="syncPost('${p.slug}')" title="Re-fetch Google Doc / Markdown">Re-sync</button>
-            <button class="btn" onclick="editPost('${p.slug}')">Edit</button>
-            <button class="btn btn-danger" onclick="deletePost('${p.slug}')">Delete</button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = list.map((p, idx) => {
+        const srcBadge = p.type === 'gdoc' ? 'Google Doc' : (p.type === 'blogger_import' ? 'Blogger' : 'Markdown');
+        return `
+          <tr>
+            <td>
+              <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button class="btn" style="padding:0.2rem 0.45rem;" onclick="movePost('${p.slug}', 1)" ${idx === list.length - 1 ? 'disabled' : ''}>↓</button>
+            </td>
+            <td>
+              <strong>${p.title}</strong><br/>
+              <a href="/blog/${p.slug}/" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);">utkarshpandey.com/blog/${p.slug}/ ↗</a>
+            </td>
+            <td><span class="pill">${p.category || 'General'}</span></td>
+            <td><span class="pill">${srcBadge}</span></td>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${p.date}</td>
+            <td><span class="pill" style="color:${p.published !== false ? 'var(--ok)' : 'var(--muted)'}">${p.published !== false ? 'Live' : 'Draft'}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn" onclick="syncPost('${p.slug}')" title="Re-fetch Source">Re-sync</button>
+              <button class="btn" onclick="editPost('${p.slug}')">Edit</button>
+              <button class="btn btn-danger" onclick="deletePost('${p.slug}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
+
+    document.getElementById('bulkImportBloggerBtn').onclick = async () => {
+      const blogOrigin = prompt('Enter your Blogger domain URL:', 'https://www.utkarshblogs.in');
+      if (!blogOrigin) return;
+
+      const btn = document.getElementById('bulkImportBloggerBtn');
+      const crmMsg = document.getElementById('crmMsg');
+      btn.disabled = true;
+      crmMsg.style.color = 'var(--muted)';
+      crmMsg.textContent = 'Scanning Blogger feed for all articles...';
+
+      try {
+        const catData = await callGas({ action: 'fetch_blogger_catalog', blogOrigin: blogOrigin.trim() });
+        const pending = catData.catalog.filter(item => !item.alreadyImported);
+
+        if (!pending.length) {
+          crmMsg.style.color = 'var(--ok)';
+          crmMsg.textContent = `✓ All ${catData.total} Blogger posts are already imported!`;
+          btn.disabled = false;
+          return;
+        }
+
+        if (!confirm(`Found ${catData.total} total posts (${pending.length} new). Start one-click import and Drive image archival?`)) {
+          btn.disabled = false;
+          crmMsg.textContent = '';
+          return;
+        }
+
+        let importedCount = 0;
+        let totalImages = 0;
+
+        for (let i = 0; i < pending.length; i++) {
+          const item = pending[i];
+          crmMsg.style.color = 'var(--muted)';
+          crmMsg.textContent = `Importing ${i + 1} / ${pending.length}: "${item.title}" (archiving images to Drive)...`;
+
+          try {
+            const res = await callGas({ action: 'import_blogger', bloggerUrl: item.url });
+            importedCount++;
+            totalImages += (res.imagesSaved || 0);
+          } catch (postErr) {
+            console.error('Failed on', item.url, postErr);
+          }
+        }
+
+        crmMsg.style.color = 'var(--ok)';
+        crmMsg.textContent = `✓ Done! Imported ${importedCount}/${pending.length} posts and archived ${totalImages} images to Google Drive.`;
+        loadPosts();
+      } catch (err) {
+        crmMsg.style.color = 'var(--danger)';
+        crmMsg.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
 
     window.movePost = (slug, dir) => {
       const idx = posts.findIndex(p => p.slug === slug);
@@ -548,8 +607,8 @@
         document.getElementById('postReadTime').value = p.readTime || '';
         document.getElementById('postStatus').value = String(p.published !== false);
         document.getElementById('postDesc').value = p.description || '';
-        document.getElementById('postType').value = p.type || 'gdoc';
-        document.getElementById('postGdocUrl').value = p.type === 'gdoc' ? p.source : '';
+        document.getElementById('postType').value = p.type === 'markdown' ? 'markdown' : 'gdoc';
+        document.getElementById('postGdocUrl').value = p.type !== 'markdown' ? p.source : '';
         document.getElementById('postMarkdown').value = data.markdownContent || '';
         document.getElementById('editorTitle').textContent = 'Edit: ' + p.title;
         postTypeEl.dispatchEvent(new Event('change'));
