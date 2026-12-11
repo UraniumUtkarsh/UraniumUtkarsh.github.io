@@ -10,8 +10,9 @@
   <meta property="og:description" content="A Car Becomes a Member By: Utkarsh Hello all, today I will be writing my perception and presenting my views on the relation of a family or passenger car with the fam..." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://utkarshpandey.com/blog/a-car-becomes-family-member/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Car Becomes a Family Member","description":"A Car Becomes a Member By: Utkarsh Hello all, today I will be writing my perception and presenting my views on the relation of a family or passenger car with the fam...","datePublished":"2021-08-15","dateModified":"2026-12-10","author":{"@type":"Person","name":"Utkarsh","url":"https://utkarshpandey.com"},"mainEntityOfPage":"https://utkarshpandey.com/blog/a-car-becomes-family-member/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Car Becomes a Family Member","description":"A Car Becomes a Member By: Utkarsh Hello all, today I will be writing my perception and presenting my views on the relation of a family or passenger car with the fam...","datePublished":"2021-08-15","dateModified":"2026-12-11","author":{"@type":"Person","name":"Utkarsh","url":"https://utkarshpandey.com"},"mainEntityOfPage":"https://utkarshpandey.com/blog/a-car-becomes-family-member/"}</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2136668592966000" crossorigin="anonymous"></script>
   <style>
     :root, [data-theme="light"] {
       --bg: #f5f6f8; --card: #ffffff; --border: #e0e3e7;
@@ -96,12 +97,27 @@
         <time datetime="2021-08-15">August 15, 2021</time>
         <span>·</span>
         <span>3 min Read</span>
+        <span>·</span>
+        <span id="postViewsBadge" style="font-family:'JetBrains Mono',monospace;">👁 -- views</span>
       </div>
       <div class="content"><h1><span>A Car Becomes a Member</span></h1><h2><span>By: Utkarsh</span></h2><p><span>Hello all, today I will be writing my perception and presenting my views on the relation of a family or passenger car with the family it is living with.</span></p><p><span>According to statista.com in the survey taken in the year 2019 says around 55% of the respondents said that they own a car. Though its not a huge number but that's not even the point I am focusing on.</span></p><p><span>Generally where we live, a decent amount of people owns a car. Depending on their day-to-day use and the roads they face in their regular life, its upon them, which car do they chose to own. Those who live and generally have to travel in city either alone or with family members of 4 to 5 and light luggage goes with hatchbacks (Swift, i10, Santro, Punto, Baleno, Figo, etc.) or crossovers (Brezza, Creta, i20, S-Presso, S-Cross, etc.), the ones who need more comfortable city ride with ample of space, often goes with sedans (like Dzire, Amaze, City, Ciaz, Aspire, etc.).</span></p><p><span>Sometimes people even with daily jobs prefer driving SUVs or MPVs but its completely upon their choice.</span></p><p><span>Why do many people prefer to have car? What I understand is because it have many benefits over a 2-wheeler. It is whether friendly, you can go anywhere in your car whether its cloudy, raining, sunny or winters. It provides you more room for keeping more items, provides you comfortable and safe journey.</span></p><p><span>Whenever a 4-wheeler comes in the family. After a period of time it becomes a part of family. Even the ones who don't drive or the ones who just like to sit and go on a long drive starts liking it. Sometimes it makes your commute easier even at times when no other mode of transport is available. At times when you have to go at someone's house in very less time and you can't wait for taxi/autos.</span></p><p><span>The amount of happiness a family feels and celebrates while bringing either a new or an used car to their home is often equivalent to bringing a new-born child back to home. Also, the pain of separation of that non-living thing is not smaller than a breakup story. At that point of time you start having the flashback of how you use to spend time with your favorite machine.&nbsp;</span></p><p><span>Though this pain too lasts for very minute time only until another one is not back at your home.</span></p><p><span>Thank you</span></p></div>
       <div class="post-footer-bar">
         <div class="labels-wrap"></div>
         <button class="share-btn" id="copyLinkBtn">Share / Get Link</button>
       </div>
+      <section id="commentsSection" style="margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--border);">
+        <h3 style="font-family:'Lora',serif;font-size:1.3rem;margin-bottom:1rem;">Comments (<span id="commentCount">0</span>)</h3>
+        <form id="commentForm" style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.75rem;">
+          <input type="text" id="cmtWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none;" />
+          <input type="text" id="cmtAuthor" placeholder="Your Name *" maxlength="60" required style="padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;" />
+          <textarea id="cmtText" rows="3" placeholder="Share your thoughts or questions..." maxlength="1500" required style="padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;resize:vertical;"></textarea>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <button type="submit" id="cmtSubmitBtn" style="background:var(--accent);color:#fff;border:none;padding:0.55rem 1.1rem;border-radius:6px;font-weight:500;cursor:pointer;">Post Comment</button>
+            <span id="cmtStatus" style="font-size:0.83rem;color:var(--muted);"></span>
+          </div>
+        </form>
+        <div id="commentsList" style="display:flex;flex-direction:column;gap:1rem;"></div>
+      </section>
     </article>
     <aside class="sidebar">
       <div class="widget">
@@ -158,6 +174,65 @@
       this.textContent = "✓ Link Copied!";
       setTimeout(() => this.textContent = "Share / Get Link", 2000);
     };
+    const GAS_API = "https://script.google.com/macros/s/AKfycbyBzMNBMLwr7xCkvfugwrKNl9Uq9u0T5Vk0IGoCW4ubrjus0vQdckT4pBVouiR4J8eYBQ/exec";
+    const POST_SLUG = "a-car-becomes-family-member";
+    (function initEngagement() {
+      if (!GAS_API || GAS_API.includes("PASTE_YOUR_DEPLOYMENT_ID_HERE")) return;
+      const vKey = "up_viewed_" + POST_SLUG;
+      const isUnique = !localStorage.getItem(vKey);
+      if (isUnique) localStorage.setItem(vKey, "1");
+      fetch(GAS_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "track_view", slug: POST_SLUG, isUnique: isUnique })
+      }).then(r => r.json()).then(d => {
+        if (d.ok) document.getElementById("postViewsBadge").textContent = "👁 " + d.totalViews + " views (" + d.uniqueReaders + " readers)";
+      }).catch(() => {});
+
+      function renderComments(list) {
+        document.getElementById("commentCount").textContent = list.length;
+        const box = document.getElementById("commentsList");
+        if (!list.length) { box.innerHTML = "<p style=\"color:var(--muted);font-size:0.9rem;\">No comments yet. Be the first to start the discussion!</p>"; return; }
+        box.innerHTML = list.map(c => {
+          const d = new Date(c.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+          const safeAuthor = c.author.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+          const safeText = c.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br/>");
+          return "<div style=\"padding:0.9rem 1rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);\"><div style=\"display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.35rem;\"><strong>" + safeAuthor + "</strong><span style=\"color:var(--muted);\">" + d + "</span></div><div style=\"font-size:0.94rem;\">" + safeText + "</div></div>";
+        }).join("");
+      }
+
+      fetch(GAS_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_comments", slug: POST_SLUG })
+      }).then(r => r.json()).then(d => { if (d.ok) renderComments(d.comments); }).catch(() => {});
+
+      document.getElementById("commentForm").onsubmit = function(e) {
+        e.preventDefault();
+        const btn = document.getElementById("cmtSubmitBtn");
+        const st = document.getElementById("cmtStatus");
+        btn.disabled = true;
+        st.textContent = "Posting...";
+        fetch(GAS_API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "add_comment",
+            slug: POST_SLUG,
+            website: document.getElementById("cmtWebsite").value,
+            author: document.getElementById("cmtAuthor").value,
+            text: document.getElementById("cmtText").value
+          })
+        }).then(r => r.json()).then(d => {
+          if (!d.ok) throw new Error(d.error || "Failed");
+          document.getElementById("cmtText").value = "";
+          st.textContent = "✓ Comment posted!";
+          return fetch(GAS_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "get_comments", slug: POST_SLUG }) }).then(r => r.json());
+        }).then(d => { if (d && d.ok) renderComments(d.comments); })
+        .catch(err => { st.textContent = err.message; })
+        .finally(() => { btn.disabled = false; });
+      };
+    })();
   </script>
 </body>
 </html>
