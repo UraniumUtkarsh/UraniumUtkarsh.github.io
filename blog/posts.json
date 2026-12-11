@@ -1,5 +1,20 @@
 [
   {
+    "slug": "arduino-project-1",
+    "title": "Arduino Project #1 Experience",
+    "description": "Automatic Irrigation System – AIS By: Utkarsh Hello everyone, today I will be discussing about one of my project which is as simple as thinking but is useful too. As...",
+    "category": "Lifestyle",
+    "labels": [],
+    "author": "Utkarsh",
+    "date": "2019-06-24",
+    "readTime": "3 min Read",
+    "published": true,
+    "type": "blogger_import",
+    "source": "https://ulscs.blogspot.com/2019/06/arduino-project-1.html",
+    "driveFolderId": "1Xzah2mB_r4_1Itv-lI4s4uAWNN5QNyxx",
+    "order": 55
+  },
+  {
     "slug": "snapdragon-processors",
     "title": "Snapdragon Processors",
     "description": "Qualcomm Snapdragon Processors (Use of Snapdragon in Androids) By Utkarsh Hello everyone, today after many months, I will be trying my best to make you understand, w...",
