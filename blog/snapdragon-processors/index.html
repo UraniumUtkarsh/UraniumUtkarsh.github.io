@@ -97,12 +97,27 @@
         <time datetime="2022-04-08">April 8, 2022</time>
         <span>·</span>
         <span>3 min Read</span>
+        <span>·</span>
+        <span id="postViewsBadge" style="font-family:'JetBrains Mono',monospace;">👁 -- views</span>
       </div>
       <div class="content"><h1>Qualcomm Snapdragon Processors</h1><h2>(Use of Snapdragon in Androids)</h2><h3>By Utkarsh</h3><p>Hello everyone, today after many months, I will be trying my best to make you understand, what is snapdragon. But before I just start exploding on the topic, let's understand, what is qualcomm?</p><p>Qualcomm is an American MNC, headquartered in San Diego, California and is incorporated in Delaware. It is the company&nbsp; which creates semiconductors, softwares and other services related to wireless technology. The various products of Qualcomm are CDMA/WCDMA chipsets, Snapdragon, BREW, OmniTRACS, MediaFLO, QChat, mirasol displays, uiOne, Gobi, Qizx, CPU. And here, we will be focusing upon Snapdragon. So let's begin.</p><p>Snapdragon is a suite of system on chip (SoC) semiconductor products for mobile<span>, tablets</span><span>, and smartbook</span>&nbsp;devices designed and marketed by Qualcomm Technologies Inclusive.&nbsp;Basically, Snapdragon is kind of a processor or say it's a CPU (Central Processing Unit) that uses ARM architecture. ARM processors are one of a family of CPUs based on the RISC (Reduced Instruction Set Computer) developed by ARM (Advanced RISC Machines).</p><p>Currently, there are many companies, responsible for creating mobile processors. Some of them are as follows: Apple Bionic SoC, Qualcomm Snapdragon SoC, Samsung Exynos SoC, MediaTek SoC, HiSilicon Kirin SoC, etc.</p><p>Qualcomm Snapdragon mobile platforms are designed to be fast, intelligent, smooth and secure with amazing graphics. These processors with multi core CPU with extra ordinary features and support for worldwide network connectivity with jaw-dropping speeds and unbelievable power efficiency.</p><p>Smartphones and mobile devices built with Snapdragon mobile platforms enable immersive AR (augmented reality) with VR (Virtual Reality) experiences, brilliant camera capabilities, superior 4G LTE and 5G connectivity, and the latest security solutions.</p><p>Snapdragon semiconductors are embedded in devices of various systems like android, windows, iPhones and netbooks. They are also used in cars, wearable devices and other devices. In addition to the processors, it includes modems, Wifi chips and mobile charging products.</p><p>There are various mobile phone companies that uses Snapdragon processors, some of them are Asus, iQOO, Lenovo, OnePlus, OPPO, Realme, Samsung, Sony, Vivo, Xiaomi, etc.</p><p>The role of technology in education is that technology provides students with easy-to-access information, accelerated learning, and fun opportunities to practice what they learn. It enables students to explore new subjects and deepen their understanding of difficult concepts, particularly in 'STEM'.</p><p>'STEM' stands for Science, Technology, Engineering and Mathematics but it;s more than that. STEM has grown to represent a unique approach to teaching and learning, one that centers around individual students' learning styles and interests. This means STEM education has something to offer every student.</p><p>Qualcomm has its passive effect on education by contributing into the devices for modern learning. With the growth of hybrid learning, educators and students need the flexibility to teach and learn anywhere, whether they are remote or in the classroom. Snapdragon powered laptops can provide a reliable, always connected solution with incredible battery life, enterprise-grade security and modern device management. Now administrators and parents can remain flexible, empowering students and teachers virtually anywhere.</p><p>Thank you.</p><p>Sources~</p><p><a href="https://en.wikipedia.org/wiki/Qualcomm_Snapdragon">https://en.wikipedia.org/wiki/Qualcomm_Snapdragon</a></p><p><a href="https://en.wikipedia.org/wiki/Devices_using_Qualcomm_Snapdragon_processors">https://en.wikipedia.org/wiki/Devices_using_Qualcomm_Snapdragon_processors</a></p><div><p><a href="https://www.qualcomm.com/products/application/mobile-computing/education">https://www.qualcomm.com/products/application/mobile-computing/education</a></p><p><a href="https://www.qualcomm.com/company/corporate-responsibility/stem-education#:~:text=Encouraging%20and%20equipping%20future%20innovators,the%20communities%20where%20we%20operate.">https://www.qualcomm.com/company/corporate-responsibility/stem-education#:~:text=Encouraging%20and%20equipping%20future%20innovators,the%20communities%20where%20we%20operate.</a></p></div><div><a href="https://www.britannica.com/video/193418/overview-STEM-education">https://www.britannica.com/video/193418/overview-STEM-education</a></div></div>
       <div class="post-footer-bar">
         <div class="labels-wrap"></div>
         <button class="share-btn" id="copyLinkBtn">Share / Get Link</button>
       </div>
+      <section id="commentsSection" style="margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--border);">
+        <h3 style="font-family:'Lora',serif;font-size:1.3rem;margin-bottom:1rem;">Comments (<span id="commentCount">0</span>)</h3>
+        <form id="commentForm" style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.75rem;">
+          <input type="text" id="cmtWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none;" />
+          <input type="text" id="cmtAuthor" placeholder="Your Name *" maxlength="60" required style="padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;" />
+          <textarea id="cmtText" rows="3" placeholder="Share your thoughts or questions..." maxlength="1500" required style="padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;resize:vertical;"></textarea>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <button type="submit" id="cmtSubmitBtn" style="background:var(--accent);color:#fff;border:none;padding:0.55rem 1.1rem;border-radius:6px;font-weight:500;cursor:pointer;">Post Comment</button>
+            <span id="cmtStatus" style="font-size:0.83rem;color:var(--muted);"></span>
+          </div>
+        </form>
+        <div id="commentsList" style="display:flex;flex-direction:column;gap:1rem;"></div>
+      </section>
     </article>
     <aside class="sidebar">
       <div class="widget">
@@ -159,6 +174,65 @@
       this.textContent = "✓ Link Copied!";
       setTimeout(() => this.textContent = "Share / Get Link", 2000);
     };
+    const GAS_API = "https://script.google.com/macros/s/AKfycbyBzMNBMLwr7xCkvfugwrKNl9Uq9u0T5Vk0IGoCW4ubrjus0vQdckT4pBVouiR4J8eYBQ/exec";
+    const POST_SLUG = "snapdragon-processors";
+    (function initEngagement() {
+      if (!GAS_API || GAS_API.includes("PASTE_YOUR_DEPLOYMENT_ID_HERE")) return;
+      const vKey = "up_viewed_" + POST_SLUG;
+      const isUnique = !localStorage.getItem(vKey);
+      if (isUnique) localStorage.setItem(vKey, "1");
+      fetch(GAS_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "track_view", slug: POST_SLUG, isUnique: isUnique })
+      }).then(r => r.json()).then(d => {
+        if (d.ok) document.getElementById("postViewsBadge").textContent = "👁 " + d.totalViews + " views (" + d.uniqueReaders + " readers)";
+      }).catch(() => {});
+
+      function renderComments(list) {
+        document.getElementById("commentCount").textContent = list.length;
+        const box = document.getElementById("commentsList");
+        if (!list.length) { box.innerHTML = "<p style=\"color:var(--muted);font-size:0.9rem;\">No comments yet. Be the first to start the discussion!</p>"; return; }
+        box.innerHTML = list.map(c => {
+          const d = new Date(c.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+          const safeAuthor = c.author.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+          const safeText = c.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br/>");
+          return "<div style=\"padding:0.9rem 1rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);\"><div style=\"display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.35rem;\"><strong>" + safeAuthor + "</strong><span style=\"color:var(--muted);\">" + d + "</span></div><div style=\"font-size:0.94rem;\">" + safeText + "</div></div>";
+        }).join("");
+      }
+
+      fetch(GAS_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_comments", slug: POST_SLUG })
+      }).then(r => r.json()).then(d => { if (d.ok) renderComments(d.comments); }).catch(() => {});
+
+      document.getElementById("commentForm").onsubmit = function(e) {
+        e.preventDefault();
+        const btn = document.getElementById("cmtSubmitBtn");
+        const st = document.getElementById("cmtStatus");
+        btn.disabled = true;
+        st.textContent = "Posting...";
+        fetch(GAS_API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "add_comment",
+            slug: POST_SLUG,
+            website: document.getElementById("cmtWebsite").value,
+            author: document.getElementById("cmtAuthor").value,
+            text: document.getElementById("cmtText").value
+          })
+        }).then(r => r.json()).then(d => {
+          if (!d.ok) throw new Error(d.error || "Failed");
+          document.getElementById("cmtText").value = "";
+          st.textContent = "✓ Comment posted!";
+          return fetch(GAS_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "get_comments", slug: POST_SLUG }) }).then(r => r.json());
+        }).then(d => { if (d && d.ok) renderComments(d.comments); })
+        .catch(err => { st.textContent = err.message; })
+        .finally(() => { btn.disabled = false; });
+      };
+    })();
   </script>
 </body>
 </html>
