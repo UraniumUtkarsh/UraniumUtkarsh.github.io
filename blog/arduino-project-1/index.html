@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Project #1 Experience — Utkarsh Blogs | utkarshpandey.com</title>
+  <meta name="description" content="Automatic Irrigation System – AIS By: Utkarsh Hello everyone, today I will be discussing about one of my project which is as simple as thinking but is useful too. As..." />
+  <link rel="canonical" href="https://utkarshpandey.com/blog/arduino-project-1/" />
+  <meta property="og:title" content="Arduino Project #1 Experience" />
+  <meta property="og:description" content="Automatic Irrigation System – AIS By: Utkarsh Hello everyone, today I will be discussing about one of my project which is as simple as thinking but is useful too. As..." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://utkarshpandey.com/blog/arduino-project-1/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Arduino Project #1 Experience","description":"Automatic Irrigation System – AIS By: Utkarsh Hello everyone, today I will be discussing about one of my project which is as simple as thinking but is useful too. As...","datePublished":"2019-06-24","dateModified":"2026-12-11","author":{"@type":"Person","name":"Utkarsh","url":"https://utkarshpandey.com"},"mainEntityOfPage":"https://utkarshpandey.com/blog/arduino-project-1/"}</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2136668592966000" crossorigin="anonymous"></script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f5f6f8; --card: #ffffff; --border: #e0e3e7;
+      --text: #212121; --muted: #616161; --accent: #ff5722; --accent-hover: #e64a19; --chip-bg: #f1f3f4;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115; --card: #161920; --border: #2a2f3a;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #ff7043; --accent-hover: #ff8a65; --chip-bg: #1e232d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Roboto", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; transition: background 0.2s, color 0.2s; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--card); border-bottom: 1px solid var(--border); }
+    .top-nav { max-width: 1140px; margin: 0 auto; padding: 0.75rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .theme-btn { background: var(--chip-bg); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .blog-banner { background: var(--card); border-bottom: 1px solid var(--border); padding: 1.75rem 1.25rem; text-align: center; }
+    .blog-banner a.site-title { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    .blog-tagline { color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem; letter-spacing: 0.02em; }
+    .layout { max-width: 1140px; margin: 2rem auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.75rem; align-items: start; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .post-category { display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.5rem; }
+    h1.post-title { font-family: "Lora", Georgia, serif; font-size: clamp(1.75rem, 3.5vw, 2.3rem); line-height: 1.25; margin-bottom: 0.75rem; color: var(--text); }
+    .post-meta { font-size: 0.84rem; color: var(--muted); padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .content { font-size: 1.03rem; overflow-wrap: break-word; }
+    .content h1, .content h2 { font-family: "Lora", Georgia, serif; font-size: 1.45rem; margin: 1.85rem 0 0.7rem; }
+    .content h3 { font-size: 1.18rem; margin: 1.4rem 0 0.5rem; }
+    .content p, .content ul, .content ol, .content blockquote, .content table { margin-bottom: 1.15rem; }
+    .content ul, .content ol { padding-left: 1.5rem; }
+    .content pre { background: var(--chip-bg); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; margin-bottom: 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.86rem; }
+    .content code { font-family: "JetBrains Mono", monospace; background: var(--chip-bg); padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    .content pre code { background: none; padding: 0; }
+    .content img { max-width: 100%; height: auto !important; display: block; border-radius: 6px; margin: 1.2rem auto; }
+    .content blockquote { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--muted); font-style: italic; }
+    .post-footer-bar { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .labels-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .label-chip { background: var(--chip-bg); border: 1px solid var(--border); color: var(--text); padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.78rem; }
+    .label-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .share-btn { background: var(--chip-bg); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+    .sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+    .widget { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .widget h3 { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.85rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .widget ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; }
+    .widget li a { color: var(--text); }
+    .widget li a:hover { color: var(--accent); }
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 2.25rem 1.25rem; margin-top: 3rem; }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.86rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.15rem; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme_blog") || "light");</script>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-nav">
+      <div class="nav-links">
+        <a href="/blog/">← All Posts</a>
+        <a href="/">Portfolio</a>
+        <a href="/about.html">Author</a>
+        <a href="/contact-me.html">Contact</a>
+        <a href="/socials.html">Socials</a>
+      </div>
+      <button id="themeToggle" class="theme-btn">☾ Dark</button>
+    </div>
+  </div>
+  <div class="blog-banner">
+    <a href="/blog/" class="site-title">Utkarsh Blogs</a>
+    <div class="blog-tagline">Cyber Security | Computer Science | Lifestyle | Automobile Blogs</div>
+  </div>
+  <div class="layout">
+    <article class="post-card">
+      <div class="post-category">Lifestyle</div>
+      <h1 class="post-title">Arduino Project #1 Experience</h1>
+      <div class="post-meta">
+        <span>By <strong>Utkarsh</strong></span>
+        <span>·</span>
+        <time datetime="2019-06-24">June 24, 2019</time>
+        <span>·</span>
+        <span>3 min Read</span>
+      </div>
+      <div class="content"><div dir="ltr" trbidi="on">
+<br />
+<h2>
+<b><u><span><span>Automatic Irrigation System – AIS</span></span></u></b></h2>
+<h3>
+<b><span>By: Utkarsh</span></b></h3>
+<div>
+<span>Hello everyone, today I will be discussing about one of my
+project which is as simple as thinking but is useful too. As days are passing
+by, water scarcity and lowering of water resources are increasing, that means
+we, human beings are not retaining sustainable development and we are blindly
+converting the useful resources into useless.<o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<span>Many of you would know, that I had changed my school, which
+is like interrupting my niche, but now, I am trying to make this new
+environment my niche, which is equivalent to impossible, however, I had made
+some friends, and now one of my classmate from X also had arrived in the same
+school but is floating in different stream.<o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<span>So, let us come on the topic, for which I am writing this
+article. I joined the school late in comparison to previous children and so I
+am running half a month behind the syllabus. Even I can’t believe that how had
+I not completed my pending works even after spending holidays of more than a
+month, which was more than enough for any pending work.<o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<span>In the month of May, our chemistry teacher told us to make
+something related to science, like a project! Which I had never tried before,
+though he suggested us to make a team but again, with whom should I make my
+team? And after that day, no team was either made nor I joined any of them. Sir
+had told us to make something which is useful in today’s world, where the
+global warming is continuously increasing. <o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<span>This hint with the combination of watering the plants at
+every evening as per the order of my mother produced an amazing idea, but the
+problem did not stopped here. This new idea was completely of Computer-Science.
+Though I am still confused, whether to submit this or not but is very useful
+for watering the plants or even a large field full of plants and trees.<o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<span>I made Automated Irrigation System using single on-board
+computer called, arduino. I programmed it on the basis of C/C++. Tried and
+tested too. Something which makes me laugh on my project is that, I can see physics
+in circuits to electricity and magnetic effect in SSR-Relay, nothing else
+related to Science. May be, the water is part of chemistry as it is the
+combination of 2 atoms of Hydrogen and 1 atom of Oxygen. This single board
+computer is capable of converting 12V DC to usable 5V DC.<o:p></o:p></span></div>
+<div>
+<span><br /></span></div>
+<div>
+<div>
+<span>The
+programming of the AIS is given below:<o:p></o:p></span></div>
+</div>
+<div>
+<div>
+<br /></div>
+<div>
+<img border="0" data-original-height="800" data-original-width="1280" src="https://lh3.googleusercontent.com/d/1Qr39lvfJO_-nxS6V220koRSWA9cZ9ubm" loading="lazy" width="640" /></div>
+<br />
+<div>
+<img border="0" data-original-height="800" data-original-width="1280" src="https://lh3.googleusercontent.com/d/14NkRyp79EupmLwAY7PODpQ_UHdvpqCcO" loading="lazy" width="640" /></div>
+<br />
+<div>
+<img border="0" data-original-height="800" data-original-width="1280" src="https://lh3.googleusercontent.com/d/1STnsvv9m-tkNTWHFvXOsyweYjy5lFWyL" loading="lazy" width="640" /></div>
+<br />
+<div>
+<img border="0" data-original-height="800" data-original-width="1280" src="https://lh3.googleusercontent.com/d/1S6gD1AIW-dFrc25BBWQwBiY2mwaKXImP" loading="lazy" width="640" /></div>
+<div>
+<span><o:p><br /></o:p></span></div>
+</div>
+<div>
+<span>The images of device on project AIS based on arduino is given below:</span><br />
+<div>
+<img border="0" data-original-height="1480" data-original-width="720" src="https://lh3.googleusercontent.com/d/1tOQEk3nh5hxSHx37rTUSJHO8U7RT_CR0" loading="lazy" width="310" /></div>
+<br />
+<div>
+<img border="0" data-original-height="1600" data-original-width="1193" src="https://lh3.googleusercontent.com/d/1KV_KYNf_sMPJiP17bpEinMyaERtV8RTr" loading="lazy" width="297" /></div>
+<span><br /></span></div>
+<br />
+<div>
+<br /></div>
+<div>
+<br /></div>
+</div>
+</div>
+      <div class="post-footer-bar">
+        <div class="labels-wrap"></div>
+        <button class="share-btn" id="copyLinkBtn">Share / Get Link</button>
+      </div>
+    </article>
+    <aside class="sidebar">
+      <div class="widget">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="/blog/?cat=Cyber%20Security">Cyber Security</a></li>
+          <li><a href="/blog/?cat=Computer%20Science">Computer Science</a></li>
+          <li><a href="/blog/?cat=Lifestyle">Lifestyle</a></li>
+          <li><a href="/blog/?cat=Automobile">Automobile Blogs</a></li>
+        </ul>
+      </div>
+      <div class="widget">
+        <h3>Contributors</h3>
+        <ul>
+          <li><a href="/about.html">Utkarsh Pandey</a></li>
+          <li><a href="/blog/">Prismatic Knowledge</a></li>
+        </ul>
+      </div>
+      <div class="widget">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/">utkarshpandey.com</a></li>
+          <li><a href="/evp2p/">ChargeMitra (EV P2P)</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity Tools</a></li>
+          <li><a href="/terminal-folio.html">Terminal Folio</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <span>© UtkarshBlogs | <a href="https://utkarshpandey.com">utkarshpandey.com</a></span>
+      <div class="footer-links">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All Posts</a>
+        <a href="/about.html">Author</a>
+        <a href="/contact-me.html">Contact</a>
+        <a href="/blog/admin/">Admin CRM</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const sync = () => btn.textContent = document.documentElement.getAttribute("data-theme") === "light" ? "☾ Dark" : "☀ Light";
+    sync();
+    btn.onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme_blog", next);
+      sync();
+    };
+    document.getElementById("copyLinkBtn").onclick = function() {
+      navigator.clipboard.writeText(window.location.href);
+      this.textContent = "✓ Link Copied!";
+      setTimeout(() => this.textContent = "Share / Get Link", 2000);
+    };
+  </script>
+</body>
+</html>
