@@ -1,148 +1,1538 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Utkarsh's Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2136668592966000" crossorigin="anonymous"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO META TAGS -->
+    <title>Utkarsh Pandey - Landing Page</title>
+    <meta name="description"
+        content="Utkarsh Pandey is a cybersecurity engineer and software builder specializing in ISO 27001 compliance, IT automation, and lean web systems." />
+    <link rel="canonical" href="https://utkarshpandey.com/" />
+
+    <!-- OPEN GRAPH & TWITTER CARDS -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://utkarshpandey.com/" />
+    <meta property="og:title" content="Utkarsh Pandey — Cybersecurity, Web Systems & Automation" />
+    <meta property="og:description"
+        content="Cybersecurity engineering,DPDP compliance, technical writing, and lean web systems." />
+    <meta property="og:image" content="https://utkarshpandey.com/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Utkarsh Pandey — Cybersecurity, Web Systems & Automation" />
+    <meta name="twitter:description"
+        content="Cybersecurity engineering, ISO 27001 & DPDP compliance, technical writing, and lean web systems." />
+    <meta name="twitter:image" content="https://utkarshpandey.com/assets/og-cover.webp" />
+
+    <!-- SCHEMA.ORG STRUCTURED DATA -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://utkarshpandey.com/#person",
+        "name": "Utkarsh Pandey",
+        "alternateName": "UraniumUtkarsh",
+        "url": "https://utkarshpandey.com/",
+        "image": "https://utkarshpandey.com/assets/utkarsh.webp",
+        "jobTitle": "Cybersecurity & IT Systems Engineer",
+        "knowsAbout": [
+          "Cybersecurity",
+          "DPDP Act Compliance",
+          "IT Automation",
+          "Web Architecture"
+        ],
+        "sameAs": [
+          "https://utkarshpandey.com/blog",
+          "https://cyberpinaka.com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://utkarshpandey.com/#website",
+        "url": "https://utkarshpandey.com/",
+        "name": "Utkarsh Pandey",
+        "publisher": { "@id": "https://utkarshpandey.com/#person" }
+      }
+    ]
+  }
+  </script>
+
+    <style>
+        /* DEFAULT: CRISP LIGHT EDITORIAL THEME */
+        :root,
+        [data-theme="light"] {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --surface-hover: #f3f4f6;
+            --text: #111113;
+            --muted: #5a5a66;
+            --border: rgba(0, 0, 0, 0.08);
+            --border-strong: rgba(0, 0, 0, 0.14);
+            --accent: #ea580c;
+            --accent-soft: rgba(234, 88, 12, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.86);
+            --cursor-glow: rgba(251, 146, 60, 0.07);
+        }
+
+        /* DAWNISH DARK MODE: WHITE FONTS + DAWN SLATE OBSIDIAN + LIGHT ORANGE CURSOR GLOW */
+        [data-theme="dawn-dark"] {
+            --bg: #0c0e14;
+            --surface: #131620;
+            --surface-hover: #1a1e2b;
+            --text: #ffffff;
+            --muted: #b8becb;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.17);
+            --accent: #fb923c;
+            --accent-soft: rgba(251, 146, 60, 0.15);
+            --glass-bg: rgba(19, 22, 32, 0.84);
+            --cursor-glow: rgba(251, 146, 60, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Pure CSS Cursor Spotlight (Zero image overhead) */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(620px circle at var(--mx, 50%) var(--my, 25%), var(--cursor-glow), transparent 65%),
+                linear-gradient(180deg, rgba(251, 146, 60, 0.03) 0%, transparent 45%);
+        }
+
+        /* ==========================================================================
+           1. FIXED FLOATING TOP-LEFT <article id="about">
+           ========================================================================== */
+        article#about.floating-about {
+            position: fixed;
+            top: 1.25rem;
+            left: 1.5rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            max-width: 310px;
+            padding: 0.65rem 0.95rem 0.65rem 0.65rem;
+            border-radius: 18px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        article#about.floating-about:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .about-avatar {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+        }
+
+        .about-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-meta {
+            min-width: 0;
+        }
+
+        .about-meta a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .about-name {
+            font-size: 0.94rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text);
+        }
+
+        .about-desc {
+            font-size: 0.75rem;
+            color: var(--muted);
+            line-height: 1.35;
+            margin-top: 0.2rem;
+        }
+
+        .about-mobile-label {
+            display: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ==========================================================================
+           2. FIXED FLOATING TOP-RIGHT BLOG PILL (ORANGE BG + WHITE TEXT)
+           ========================================================================== */
+        .top-right-cluster {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .floating-blog-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: #ea580c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.72rem 1.2rem;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.32);
+            overflow: hidden;
+            z-index: 1;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        /* Inward Left-to-Right Darker/Rich Orange Wipe on Hover */
+        .floating-blog-pill::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #c2410c;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .floating-blog-pill:hover::before {
+            transform: scaleX(1);
+        }
+
+        .floating-blog-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(234, 88, 12, 0.42);
+        }
+
+        .blog-text-short {
+            display: none;
+        }
+
+        .theme-icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            border: 1px solid var(--border-strong);
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .theme-icon-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           3. UNIVERSAL INWARD LEFT-TO-RIGHT ORANGE ANIMATION FOR ALL BUTTONS
+           ========================================================================== */
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1.18rem;
+            border-radius: 11px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Primary Button variant (starts orange, wipes deeper orange left-to-right) */
+        .btn-primary {
+            background: #ea580c;
+            color: #ffffff;
+            border-color: #ea580c;
+        }
+
+        .btn-primary::before {
+            background: #c2410c;
+        }
+
+        /* Inward left-to-right underline wipe for card text links */
+        .wipe-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.28rem 0.65rem;
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.24s ease;
+        }
+
+        .wipe-link::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .wipe-link:hover {
+            color: #ffffff;
+        }
+
+        .wipe-link:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* ==========================================================================
+           4. MAIN SCROLLABLE STREAM
+           ========================================================================== */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 7.5rem 2rem 8.5rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Main SEO H1 Headline Banner */
+        .lead-intro {
+            margin-bottom: 2.75rem;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.24rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .availability::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(1.3);
+            }
+        }
+
+        .lead-intro h1 {
+            font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.16;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead-intro h1 span {
+            color: var(--accent);
+        }
+
+        .lead-intro p {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 56ch;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Article Sections */
+        article.block {
+            padding: 3.5rem 0;
+            border-top: 1px solid var(--border);
+            scroll-margin-top: 5.5rem;
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.65rem;
+            gap: 1rem;
+        }
+
+        .block-header h2 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+        }
+
+        .service-card p {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.55;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Work & Projects List */
+        .clean-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .list-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.1rem 1.25rem;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .list-row:hover {
+            transform: translateX(4px);
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .list-row h3 {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .list-row p {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .pill-tag {
+            font-size: 0.74rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* SELECTED PLATFORMS — ACCESSIBLE ICON GRID */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .platform-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.35rem;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background: var(--surface-hover);
+            box-shadow: 0 12px 28px -12px rgba(234, 88, 12, 0.22);
+        }
+
+        .platform-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .platform-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .platform-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .platform-ext {
+            color: var(--muted);
+            font-size: 0.9rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .platform-card:hover .platform-ext {
+            color: var(--accent);
+            transform: translate(2px, -2px);
+        }
+
+        .platform-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+
+        .platform-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .platform-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .platform-url {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 680px) {
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Lead Conversion Callout */
+        .lead-box {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .lead-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .lead-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 44ch;
+        }
+
+        /* RIGHT-EDGE VERTICAL FLOATING MENU RAIL */
+        .right-rail {
+            position: fixed;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 0.55rem 0.42rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            z-index: 90;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        .rail-btn {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+        }
+
+        .rail-btn:hover,
+        .rail-btn.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        .rail-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke-width: 1.85;
+        }
+
+        .rail-btn::before {
+            content: attr(data-tip);
+            position: absolute;
+            right: 48px;
+            background: var(--text);
+            color: var(--bg);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(6px);
+            transition: opacity 0.16s ease, transform 0.16s ease;
+        }
+
+        .rail-btn:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .rail-sep {
+            width: 18px;
+            height: 1px;
+            background: var(--border-strong);
+            margin: 0.2rem 0;
+        }
+
+        .lead-intro h1 {
+            font-family: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.14;
+        }
+
+        /* BOTTOM-TO-UP POPUP TO TRY DAWNISH DARK MODE */
+        .look-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 110;
+            background: #0c0e14;
+            color: #ffffff;
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            border-radius: 14px;
+            padding: 0.85rem 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+            max-width: calc(100vw - 2.5rem);
+        }
+
+        .look-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .look-toast-text strong {
+            display: block;
+            font-size: 0.84rem;
+            color: #ffffff;
+        }
+
+        .look-toast-text span {
+            display: block;
+            font-size: 0.74rem;
+            color: #b8becb;
+        }
+
+        .toast-try {
+            position: relative;
+            background: #ea580c;
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .toast-try::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #c2410c;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+            z-index: -1;
+        }
+
+        .toast-try:hover::before {
+            transform: scaleX(1);
+        }
+
+        .toast-dismiss {
+            background: none;
+            border: none;
+            color: #8e95a5;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.2rem;
+        }
+
+
+        @keyframes sheetIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+        }
+
+        .sheet-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 1.35rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+
+        .sheet-top code {
+            color: var(--accent);
+        }
+
+        .sheet-actions {
+            display: flex;
+            gap: 0.85rem;
+            align-items: center;
+        }
+
+        .sheet-actions a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .sheet-actions a:hover {
+            color: var(--text);
+        }
+
+        #sheet-body {
+            padding: 2rem;
+            height: calc(86vh - 50px);
+            overflow-y: auto;
+        }
+
+        .typed-line {
+            color: var(--muted);
+            font-size: 1rem;
+            min-height: 1.75em;
+            /* Prevents buttons from jumping while typing */
+            margin-bottom: 1.35rem;
+        }
+
+        #element i {
+            font-style: normal;
+            color: var(--accent);
+            /* Highlights <i> keywords in orange */
+            font-weight: 600;
+        }
+
+        .typed-cursor {
+            color: var(--accent);
+        }
+
+        /* ==========================================================================
+           5. FOOTER
+           ========================================================================== */
+        /* SITE FOOTER WITH QUICK LINKS */
+        footer.site-footer {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem 1.35rem;
+            align-items: center;
+        }
+
+        .footer-links a {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 960px) {
+            footer.site-footer {
+                padding: 1.75rem 1.25rem 6rem;
+                /* Leaves room for bottom mobile rail */
+            }
+        }
+
+        /* ==========================================================================
+           RESPONSIVE BREAKPOINTS (MOBILE SHRINKING FOR TOP-LEFT ABOUT & TOP-RIGHT BLOG)
+           ========================================================================== */
+        @media (max-width: 960px) {
+            main {
+                padding: 6.5rem 1.25rem 8rem;
+            }
+
+            .right-rail {
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: 1rem;
+                transform: translateX(-50%);
+                flex-direction: row;
+                padding: 0.42rem 0.65rem;
+            }
+
+            .rail-sep {
+                width: 1px;
+                height: 18px;
+                margin: 0 0.15rem;
+            }
+
+            .rail-btn::before {
+                right: auto;
+                bottom: 46px;
+                transform: translateY(4px);
+            }
+
+            .rail-btn:hover::before {
+                transform: translateY(0);
+            }
+
+            .look-toast {
+                left: 50%;
+                bottom: 4.5rem;
+                transform: translate(-50%, 160%);
+            }
+
+            .look-toast.show {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* Shrink Top-Left About to Photo + "About" text */
+            article#about.floating-about {
+                top: 0.9rem;
+                left: 1rem;
+                padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+                border-radius: 999px;
+                gap: 0.55rem;
+            }
+
+            .about-avatar {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+            }
+
+            .about-name,
+            .about-desc {
+                display: none;
+            }
+
+            .about-mobile-label {
+                display: block;
+            }
+
+            /* Shrink Top-Right Blog Pill to compact rounded rectangular "Blog" */
+            .top-right-cluster {
+                top: 0.9rem;
+                right: 1rem;
+                gap: 0.45rem;
+            }
+
+            .floating-blog-pill {
+                padding: 0.52rem 0.95rem;
+                border-radius: 12px;
+                font-size: 0.85rem;
+            }
+
+            .blog-text-full {
+                display: none;
+            }
+
+            .blog-text-short {
+                display: inline;
+            }
+
+            .theme-icon-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 11px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body id="body" style="margin:0; font-family: Arial, sans-serif; background:#e0e7ff; display:flex; flex-direction:column; min-height:100vh; color:black; transition: background 0.3s, color 0.3s;">
 
-    <!-- Header -->
-    <header style="background:#1a1a1a; color:white; text-align:center; padding:20px 0; font-size:28px; font-weight:bold; display:flex; justify-content:space-between; align-items:center; padding:20px 40px;">
-        <span>Utkarsh's Dashboard</span>
-        <button id="toggleMode" style="padding:8px 16px; font-size:14px; cursor:pointer; border:none; border-radius:5px; background:#4E73DF; color:white;">Dark Mode</button>
-    </header>
+<body>
 
-    <!-- Main Content -->
-    <main id="main" style="flex:1; display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:20px; padding:40px; justify-content:center; align-items:center; transition: background 0.3s;">
+    <div class="ambient-glow" id="glow"></div>
 
-        <!-- Portfolio Card -->
-        <a href="/portfolio.html" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #4E73DF; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Portfolio</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/portfolio_globe.png" height="50"/></div>
-            </div>
+    <!-- 1. FIXED FLOATING TOP-LEFT <article id="about"> (Shrinks to Photo + "About" on Mobile) -->
+    <article id="about" class="floating-about">
+        <a href="/portfolio.html" class="about-avatar" aria-label="About Utkarsh Pandey">
+            <!-- Replace with 120x120 .webp photo at /assets/utkarsh.webp -->
+            <img src="/images/myself.png" alt="Utkarsh Pandey profile photo" width="48" height="48" decoding="async" />
+        </a>
+        <div class="about-meta">
+            <a href="/portfolio.html">
+                <div class="about-name">Utkarsh Pandey</div>
+                <p class="about-desc">Cybersecurity enthusiast, IT, Networking &amp; lean web systems engineer.</p>
+                <span class="about-mobile-label">About</span>
+            </a>
+        </div>
+    </article>
+
+    <!-- 2. FIXED FLOATING TOP-RIGHT ORANGE BLOG PILL + THEME SWITCH -->
+    <div class="top-right-cluster">
+        <a href="https://cyber.utkarshpandey.com" target="_blank" rel="noopener noreferrer" class="floating-blog-pill">
+            <span class="blog-text-full">Cybersecurity</span>
+            <span class="blog-text-short">@ Cyber</span>
+        </a>
+        <a href="https://utkarshpandey.com/blog" target="_blank" rel="noopener noreferrer" class="floating-blog-pill">
+            <span class="blog-text-full">I write blogs, Read here</span>
+            <span class="blog-text-short">Blog</span>
+        </a>
+        <a href="https://utkarshpandey.com/socials.html" target="_blank" rel="noopener noreferrer"
+            class="floating-blog-pill">
+            <span class="blog-text-full">Connect with me</span>
+            <span class="blog-text-short"><img src="/icons/socials_new.png" alt="Social Media" width="16"
+                    height="16" /></span>
+        </a>
+        <button type="button" class="theme-icon-btn" id="themeToggle" aria-label="Toggle Dawnish Dark Mode"
+            title="Switch Theme">
+            <span id="themeIcon" aria-hidden="true">&#9789;</span>
+        </button>
+    </div>
+
+    <!-- 3. RIGHT VERTICAL FLOATING MENU RAIL -->
+    <nav class="right-rail" aria-label="Workspace Navigation">
+        <a href="#services" class="rail-btn active" data-tip="What I Do" aria-label="Services">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+        </a>
+        <a href="#projects" class="rail-btn" data-tip="Selected Work" aria-label="Selected Projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+        </a>
+        <a href="#hire" class="rail-btn" data-tip="Start a Project" aria-label="Contact and Hire">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
         </a>
 
-        <!-- Terminal Folio Card -->
-        <a href="/terminal-folio.html" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #858796; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Terminal Folio</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/laptop_terminalfolio.png" height="50"/></div>
-            </div>
-        </a>
+        <div class="rail-sep"></div>
 
-        <!-- Cybersecurity Card -->
-        <a href="https://cyber.utkarshpandey.com" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #36B9CC; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Cybersecurity</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/cybersec_fingerprint.png" height="50"/></div>
-            </div>
+        <!-- Hardcoded Subpages Loaded Natively in Sheet -->
+        <a href="/portfolio.html" class="rail-btn" data-tip="/portfolio.html" aria-label="Portfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            </svg>
         </a>
-
-        <!-- CV Card -->
-        <a href="/assets/CyberDetail_CV_UTKARSH_PANDEY.pdf" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #f6da3e; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">CV</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/cv_icon.png" height="50"/></div>
-            </div>
+        <a href="/cv/" class="rail-btn" data-tip="/cv (Resume)" aria-label="Resume and CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+            </svg>
         </a>
-        
-        <!-- Socials Card -->
-        <a href="/socials.html" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #6f42c1; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">My Socials</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/socials_new.png" height="50"/></div>
-            </div>
+        <a href="/blogs" class="rail-btn" data-tip="/blogs" aria-label="Local Blog Index">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
         </a>
-
-        <!-- Blogs Card -->
-        <a href="https://utkarshpandey.com/blogs" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #f8a11e; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Blogs</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/blogs_new.png" height="50"/></div>
-            </div>
+        <a href="/terminal-folio.html" class="rail-btn" data-tip="/terminal-folio" aria-label="Terminal Folio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
         </a>
+    </nav>
 
-        <!-- Meet Card -->
-        <a href="/meet.html" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #1CC88A; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Join on Meet</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/meet_new.png" height="50"/></div>
+    <!-- 4. MAIN SCROLLABLE WORKSPACE -->
+    <main>
+        <!-- Primary SEO H1 & Lead Intro -->
+        <section class="lead-intro reveal visible">
+            <div class="availability">Available for consulting &amp; engineering builds</div>
+            <h1>Utkarsh Pandey - <span>Cybersecurity</span>, Web Systems &amp; Automation</h1>
+            <p class="typed-line">
+                <span id="element"></span>
+            </p>
+
+            <div class="hero-actions">
+                <a href="#hire" class="btn btn-primary">Start a Project &rarr;</a>
+                <a href="/portfolio.html" class="btn">Explore Portfolio</a>
+                <a href="/cv/" class="btn">Inspect CV</a>
             </div>
-        </a>
+        </section>
 
-
-        <!-- Wifi Card -->
-        <a href="/wifi/index.html" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #36B9CC; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">Home Wifi</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/wifi_new.png" height="50"/></div>
+        <!-- CAPABILITIES & SERVICES (LEAD GENERATION) -->
+        <article id="services" class="block reveal">
+            <div class="block-header">
+                <!--<h2>Cybersecurity, Web Systems &amp; Automation Services</h2>-->
+                <h2>My Services</h2>
+                <a href="/contact-me.html" class="wipe-link">Request quote &rarr;</a>
             </div>
-        </a>
 
-        <!-- UPSIFS Card -->
-        <a href="https://upsifs.utkarshpandey.com" style="text-decoration:none;">
-            <div class="card" style="background:white; border:2px solid #c307e9; border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: all 0.3s;">
-                <h3 style="margin-bottom:15px; font-size:18px; color:black;">UPSIFS Project</h3>
-                <div style="font-size:50px; color:black;"><img src="/icons/upsifs-internship.png" height="50"/></div>
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                        </div>
+                        <h3>Custom Web Systems &amp; PWAs</h3>
+                        <p>High-speed portfolios, booking systems, and progressive web apps engineered with minimal
+                            hosting overhead.</p>
+                    </div>
+                    <a href="/contact-me.html" class="wipe-link">Start a web build &rarr;</a>
+                </div>
+
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                        </div>
+                        <h3>IT &amp; Workflow Automation</h3>
+                        <p>PowerShell &amp; Python audit scripts, automated NAS backups, and Google Workspace / Apps
+                            Script internal tools.</p>
+                    </div>
+                    <a href="/contact-me.html" class="wipe-link">Automate workflows &rarr;</a>
+                </div>
+
+                <!--<div class="service-card">
+                    <div>
+                        <div class="service-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3>Security Audits &amp; Compliance</h3>
+                        <p>Endpoint hardening, vulnerability assessments, and practical ISO/IEC 27001 &amp; India DPDP
+                            Act policy documentation.</p>
+                    </div>
+                    <a href="/contact-me.html"  class="wipe-link">Inquire on security &rarr;</a>
+                </div>-->
+
             </div>
-        </a>
+        </article>
 
+        <article id="projects" class="block reveal" aria-labelledby="platforms-heading">
+            <div class="block-header">
+                <h2 id="platforms-heading">Selected Platforms &amp; Case Studies</h2>
+                <a href="/projects" class="wipe-link">View all /projects &rarr;</a>
+            </div>
+
+            <div class="platforms-grid" role="list">
+                <!-- 1. Cyber Security Lab -->
+                <a href="https://cyber.utkarshpandey.com" target="_blank" rel="noopener noreferrer"
+                    class="platform-card" role="listitem"
+                    aria-label="Cyber Security Lab at cyber.utkarshpandey.com (opens in new tab)">
+                    <div>
+                        <div class="platform-card-top">
+                            <div class="platform-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <span class="platform-ext" aria-hidden="true">&nearr;</span>
+                        </div>
+                        <h3 style="margin-top:0.85rem;">Security Lab &amp; Tools</h3>
+                        <p>Live VirusTotal URL scanner, email safety checker, shortcut extender, and security
+                            credentials.</p>
+                    </div>
+                    <div class="platform-meta">
+                        <span class="platform-url">cyber.utkarshpandey.com</span>
+                        <span class="pill-tag">Security Lab</span>
+                    </div>
+                </a>
+
+                <!-- 2. CyberPinaka -->
+                <a href="https://cyberpinaka.com" target="_blank" rel="noopener noreferrer" class="platform-card"
+                    role="listitem" aria-label="CyberPinaka platform at cyberpinaka.com (opens in new tab)">
+                    <div>
+                        <div class="platform-card-top">
+                            <div class="platform-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 8v4l2.5 2.5" />
+                                </svg>
+                            </div>
+                            <span class="platform-ext" aria-hidden="true">&nearr;</span>
+                        </div>
+                        <h3 style="margin-top:0.85rem;">CyberPinaka</h3>
+                        <p>Dual-track cybersecurity awareness platform with Citizen Shield and Defender Arena quizzes.
+                        </p>
+                    </div>
+                    <div class="platform-meta">
+                        <span class="platform-url">cyberpinaka.com</span>
+                        <span class="pill-tag">Platform</span>
+                    </div>
+                </a>
+
+                <!-- 3. ChargeMitra (EV_P2P) -->
+                <a href="/evp2p" class="platform-card" role="listitem" aria-label="ChargeMitra EV_P2P project page">
+                    <div>
+                        <div class="platform-card-top">
+                            <div class="platform-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                            </div>
+                            <span class="platform-ext" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <h3 style="margin-top:0.85rem;">ChargeMitra (EV_P2P)</h3>
+                        <p>Peer-to-peer electric vehicle charging discovery and host-booking network.</p>
+                    </div>
+                    <div class="platform-meta">
+                        <span class="platform-url">/evp2p</span>
+                        <span class="pill-tag">Full-Stack App</span>
+                    </div>
+                </a>
+
+                <!-- 4. Portfolio & IT Audit Suite -->
+                <a href="/portfolio" class="platform-card" role="listitem"
+                    aria-label="Portfolio and Enterprise IT Audit Suite">
+                    <div>
+                        <div class="platform-card-top">
+                            <div class="platform-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <line x1="8" y1="21" x2="16" y2="21" />
+                                    <line x1="12" y1="17" x2="12" y2="21" />
+                                </svg>
+                            </div>
+                            <span class="platform-ext" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <h3 style="margin-top:0.85rem;">IT Audit &amp; Compliance Suite</h3>
+                        <p>Automated Windows asset auditing, selective FTP-to-NAS backups, and DPDP governance.</p>
+                    </div>
+                    <div class="platform-meta">
+                        <span class="platform-url">/portfolio</span>
+                        <span class="pill-tag">Infrastructure</span>
+                    </div>
+                </a>
+            </div>
+        </article>
+
+        <!-- LEAD CONVERSION CALLOUT -->
+        <article id="hire" class="block reveal">
+            <div class="lead-box">
+                <div>
+                    <h3>Have a project, audit, or role in mind?</h3>
+                    <p>Drop a direct message or email to discuss web development, security compliance, or engineering
+                        roles.</p>
+                </div>
+                <div class="hero-actions">
+                    <button type="button" id="emailBtn" class="btn btn-primary">Email Utkarsh &rarr;</button>
+                    <a href="/contact-me.html" class="btn">Open Contact Form</a>
+                </div>
+            </div>
+        </article>
     </main>
 
-    <!-- Footer -->
-    <footer id="footer" style="background:#1a1a1a; color:white; text-align:center; padding:15px 0; font-size:14px;">
-        &copy; 2026 utkarshpandey.com
+    <footer class="site-footer" aria-label="Footer Quick Links">
+        <nav class="footer-links" aria-label="Quick Links">
+            <a href="https://apps.utkarshpandey.com" target="_blank" rel="noopener noreferrer">App Store</a>
+            <a href="https://cyber.utkarshpandey.com" target="_blank" rel="noopener noreferrer">Cybersecurity</a>
+            <a href="https://cyber.utkarshpandey.com/blogs" target="_blank" rel="noopener noreferrer">Cyber Writeups</a>
+            <a href="/blog">Blog</a>
+        </nav>
+        <div class="footer-bottom">
+            <span>&copy; 2027 utkarshpandey.com</span>
+            <span>&bull; Utkarsh Pandey  </span>
+        </div>
     </footer>
 
-<script>
-const toggleButton = document.getElementById('toggleMode');
-const body = document.getElementById('body');
-const cards = document.querySelectorAll('.card');
-let darkMode = false;
+    <!-- BOTTOM-TO-UP POPUP TO TRY DAWNISH DARK MODE -->
+    <div class="look-toast" id="lookToast" role="status" aria-live="polite">
+        <div class="look-toast-text">
+            <strong>Try the new Dawnish Dark look</strong>
+            <span>White typography with a warm solar-orange cursor aura.</span>
+        </div>
+        <button type="button" class="toast-try" id="toastTryBtn">Try Now</button>
+        <button type="button" class="toast-dismiss" id="toastCloseBtn" aria-label="Dismiss">&times;</button>
+    </div>
 
-toggleButton.onclick = () => {
-    darkMode = !darkMode;
-    if(darkMode){
-        body.style.background = '#0d1117';
-        body.style.color = '#c9d1d9';
-        toggleButton.textContent = 'Light Mode';
-        cards.forEach(card => {
-            let borderColor = card.style.borderColor;
-            card.style.background = '#414245';
-            card.querySelector('h3').style.color = borderColor;
-            card.querySelector('div').style.color = borderColor;
-        });
-    } else {
-        body.style.background = '#e0e7ff';
-        body.style.color = 'black';
-        toggleButton.textContent = 'Dark Mode';
-        cards.forEach(card => {
-            card.style.background = 'white';
-            card.querySelector('h3').style.color = card.style.borderColor;
-            card.querySelector('div').style.color = card.style.borderColor;
-        });
-    }
-};
+    <script>
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const lookToast = document.getElementById('lookToast');
 
-// Card hover effect remains active
-cards.forEach(card => {
-    card.addEventListener('mouseover', () => {
-        card.style.background = card.style.borderColor;
-        card.querySelector('h3').style.color = darkMode ? '#161b22' : 'white';
-        card.querySelector('div').style.color = darkMode ? '#161b22' : 'white';
-        card.style.transform = 'scale(1.05)';
-    });
-    card.addEventListener('mouseout', () => {
-        card.style.background = darkMode ? '#161b22' : 'white';
-        card.querySelector('h3').style.color = card.style.borderColor;
-        card.querySelector('div').style.color = card.style.borderColor;
-        card.style.transform = 'scale(1)';
-    });
-});
-</script>
+        function applyTheme(mode) {
+            root.setAttribute('data-theme', mode);
+            try { localStorage.setItem('up-theme', mode); } catch (_) { }
+            if (mode === 'dawn-dark') {
+                themeIcon.innerHTML = '&#9728;';
+                lookToast.classList.remove('show');
+            } else {
+                themeIcon.innerHTML = '&#9789;';
+            }
+        }
+
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('up-theme'); } catch (_) { }
+
+        if (savedTheme === 'dawn-dark') {
+            applyTheme('dawn-dark');
+        } else {
+            setTimeout(() => {
+                if (root.getAttribute('data-theme') !== 'dawn-dark') {
+                    lookToast.classList.add('show');
+                }
+            }, 1300);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dawn-dark' ? 'light' : 'dawn-dark';
+            applyTheme(next);
+        });
+
+        document.getElementById('toastTryBtn').addEventListener('click', () => applyTheme('dawn-dark'));
+        document.getElementById('toastCloseBtn').addEventListener('click', () => lookToast.classList.remove('show'));
+
+        // Anti-spam dynamic email button
+        const emailBtn = document.getElementById('emailBtn');
+        const user = 'work';
+        const domain = 'utkarshpandey.com';
+        emailBtn.textContent = user + '@' + domain;
+        emailBtn.addEventListener('click', () => {
+            window.location.href = 'mailto:' + user + '@' + domain + '?subject=Project%20Inquiry%20from%20utkarshpandey.com';
+        });
+
+        // Light-orange cursor-tracking glow
+        const glow = document.getElementById('glow');
+        window.addEventListener('pointermove', (e) => {
+            glow.style.setProperty('--mx', e.clientX + 'px');
+            glow.style.setProperty('--my', e.clientY + 'px');
+        }, { passive: true });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Active section indicator on right rail
+        const trackTargets = document.querySelectorAll('main article.block');
+        const railAnchors = document.querySelectorAll('.rail-btn[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '#services';
+            trackTargets.forEach(el => {
+                if (window.scrollY >= el.offsetTop - 240) current = '#' + el.id;
+            });
+            railAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === current);
+            });
+        }, { passive: true });
+
+        // Native reader sheet for existing hardcoded subpages
+        const sheet = document.getElementById('page-sheet');
+        const sheetBody = document.getElementById('sheet-body');
+        const sheetRoute = document.getElementById('sheet-route');
+        const sheetStandalone = document.getElementById('sheet-standalone');
+
+        document.querySelectorAll('a[]').forEach(link => {
+            link.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const url = link.getAttribute('href');
+                sheetRoute.textContent = url;
+                sheetStandalone.href = url;
+                sheetBody.innerHTML = '<p style="color:var(--muted);">Loading ' + url + '...</p>';
+                sheet.showModal();
+
+                try {
+                    const res = await fetch(url);
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    doc.querySelectorAll('nav, header, footer').forEach(el => el.remove());
+                    const content = doc.querySelector('main, article') || doc.body;
+                    sheetBody.innerHTML = content.innerHTML;
+                } catch (_) {
+                    window.location.href = url;
+                }
+            });
+        });
+
+        document.getElementById('sheet-close').addEventListener('click', () => sheet.close());
+        sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+    </script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            if (typeof Typed === "undefined") return;
+            new Typed("#element", {
+                strings: [
+                    "Helping teams harden IT infrastructure",
+                    "Achieve DPDP Act compliance",
+                    "Ship fast, zero-bloat web applications",
+                    "Automate workflows with Python &amp; Apps Script",
+                    "Build high-speed portfolios, booking systems &amp; PWAs",
+                    "<i>IT</i> &amp; <i>Networking</i> Engineer",
+                    "<i>Web Systems</i> Developer",
+                    "<i>Automation</i> Specialist",
+                    "<i>IT</i> Auditor",
+                    "<i>Compliance</i> Consultant",
+                    "<i>ISO/IEC 27001</i> Practitioner",
+                    "<i>DPDP Act</i> Practitioner",
+                    "<i>Cybersecurity</i> enthusiast",
+                    "<i>Bug</i> Hunter",
+                    "<i>Digital Forensics</i> Practitioner",
+                    "<i>Linux Explorer</i>",
+                    "<i>Python</i> Coder",
+                    "<i>Django</i> Backend Developer"
+                ],
+                typeSpeed: 48,
+                backSpeed: 28,
+                backDelay: 1400,
+                loop: true,
+                smartBackspace: true
+            });
+        });
+    </script>
 
 </body>
+
 </html>
