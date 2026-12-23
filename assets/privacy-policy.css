@@ -1,0 +1,95 @@
+/* Page-specific polish layered cleanly over /assets/css2.css */
+.policy-header {
+    background: #ea580c;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.25);
+}
+
+.policy-header a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.policy-header nav {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.policy-header nav a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.92;
+    transition: opacity 0.2s ease;
+}
+
+.policy-header nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.policy-container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 4rem;
+}
+
+.policy-meta {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent, #ea580c);
+    background: var(--accent-soft, rgba(234, 88, 12, 0.1));
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.policy-container h1 {
+    font-size: clamp(1.9rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+}
+
+.policy-container h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 2.25rem 0 0.75rem;
+    color: var(--text, #111113);
+}
+
+.policy-container p,
+.policy-container li {
+    font-size: 0.95rem;
+    color: var(--muted, #5a5a66);
+    line-height: 1.75;
+    margin-bottom: 0.85rem;
+}
+
+.policy-container ul {
+    padding-left: 1.35rem;
+    margin-bottom: 1rem;
+}
+
+.policy-container a {
+    color: var(--accent, #ea580c);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.policy-container a:hover {
+    text-decoration: underline;
+}
