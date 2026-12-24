@@ -1,5 +1,23 @@
 [
   {
+    "slug": "internship-at-encardio-rite",
+    "title": "Internship at Encardio Rite",
+    "description": "I have started with my first full-time corporate role as IT and Networking Engineer after serving as intern in Information and Technology for around 5 months in the company Encardio Rite...",
+    "category": "Lifestyle",
+    "labels": [
+      "internship",
+      "IT & Networking Engineer",
+      "Encardio Rite"
+    ],
+    "author": "Utkarsh Pandey",
+    "date": "2026-12-24",
+    "readTime": "6 min Read",
+    "published": true,
+    "type": "gdoc",
+    "source": "https://docs.google.com/document/d/e/2PACX-1vQDKX16CJKAe2Qb_boM8-5D9-kcMGx7jDHfMMeo6eanfp_boHD35CJa3z1yUnLLom0zYYCnyquvllIp/pub",
+    "order": 56
+  },
+  {
     "slug": "arduino-project-1",
     "title": "Arduino Project #1 Experience",
     "description": "Automatic Irrigation System – AIS By: Utkarsh Hello everyone, today I will be discussing about one of my project which is as simple as thinking but is useful too. As...",
